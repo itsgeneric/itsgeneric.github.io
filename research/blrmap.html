@@ -11,88 +11,118 @@
 <meta property="og:url" content="https://anirudhr.me/research/blrmap.html">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav" aria-label="Main">
-    <a class="brand" href="/">Anirudh Raju</a>
-    <ul>
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">AR</span>Anirudh Raju</a>
+    <ul id="nav-links">
       <li><a href="/#about">About</a></li>
       <li><a href="/#research" aria-current="page">Research</a></li>
       <li><a href="/#publications">Publications</a></li>
       <li><a href="/#experience">Experience</a></li>
-      <li><a href="/assets/cv/AnirudhRaju_CV.pdf">CV</a></li>
+      <li><a href="/#news">News</a></li>
+      <li><a href="/#contact">Contact</a></li>
     </ul>
-    <button class="theme-toggle" type="button" hidden></button>
+    <a class="cv-btn" href="/assets/cv/AnirudhRaju_CV.pdf" aria-label="CV (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span>CV</span></a>
+    <button class="icon-btn theme-toggle" type="button" hidden></button>
+    <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </nav>
+  <div class="progress" aria-hidden="true"></div>
 </header>
 
-<main id="main" class="prose">
-  <div class="crumb"><a href="/#research">← Research</a></div>
-  <h1>BLRMap: two-wheeler-aware routing for Bengaluru</h1>
-  <p class="lede">Commercial navigation apps heavily favour major arterial roads and send every class of vehicle along them. In Bengaluru, where two-wheelers make up a dominant share of traffic, that concentrates congestion. BLRMap routes two-wheelers differently: through collector, residential and secondary roads, with turns priced into the search.</p>
-
+<main id="main">
+  <section class="page-hero">
+    <div class="wrap page-hero-grid">
+      <div>
+        <div class="crumb rise"><a href="/#research"><span class="arrow" aria-hidden="true">←</span> All research</a></div>
+        <span class="kicker rise" style="--d:.05s">Routing · graph search · project lead</span>
+        <h1 class="rise" style="--d:.1s">BLRMap: two-wheeler-aware routing for Bengaluru</h1>
+        <p class="lede rise" style="--d:.18s">Commercial navigation apps heavily favour major arterial roads and send every class of vehicle along them. In Bengaluru, where two-wheelers make up a dominant share of traffic, that concentrates congestion. BLRMap routes two-wheelers differently: through collector, residential and secondary roads, with turns priced into the search.</p>
+      </div>
+      <div class="f-visual rise" style="--d:.25s" aria-hidden="true">
+        <svg class="teaser" viewBox="0 0 420 265">
+              <path class="t-road" d="M40 15V235M100 15V235M160 15V235M220 15V235M340 15V235M390 15V235M20 80H400M20 130H400M20 180H400"/>
+              <path class="t-art" d="M20 230H400M280 10V240M180 30H400"/>
+              <path class="t-route draw" d="M40 230V180H100V130H160V80H340V30H390"/>
+              <circle cx="40" cy="230" r="7" style="fill:var(--accent);stroke:var(--surface);stroke-width:3"/>
+              <circle cx="390" cy="30" r="7" style="fill:var(--text);stroke:var(--surface);stroke-width:3"/>
+              <path class="t-art" d="M24 256h26" style="stroke-width:6"/><text class="t-text" x="58" y="260">arterial roads</text>
+              <path class="t-route" d="M160 256h26" style="stroke-width:4"/><text class="t-text" x="194" y="260">two-wheeler route</text>
+            </svg>
+      </div>
+    </div>
+  </section>
+  <div class="wrap article-grid">
+    <article class="prose">
   <dl class="meta">
-    <dt>Paper</dt><dd><em>Two-Wheeler-Aware Route Planning for Urban Commute.</em> <strong>Anirudh R</strong>, Swetha M D, Vikhyath K B, Akshath G, A Nikhil Kumar, Chiranandan T M. Submitted to an IEEE conference.</dd>
-    <dt>My role</dt><dd>Conceived the project and lead it; co-supervise three junior students (Akshath G, A Nikhil Kumar, Chiranandan T M) with Dr. Swetha M D and Prof. Vikhyath K B; co-developed the routing engine and the Android app.</dd>
-    <dt>Period</dt><dd>Jun 2026 – present, alongside my job at Siemens Healthineers</dd>
-    <dt>Status</dt><dd>Being proposed to the Greater Bengaluru Authority (GBA) and the traffic police authorities</dd>
-    <dt>Code</dt><dd><a href="https://github.com/itsgeneric/BLRMap_Prototype">BLRMap_Prototype</a></dd>
-  </dl>
+      <dt>Paper</dt><dd><em>Two-Wheeler-Aware Route Planning for Urban Commute.</em> <strong>Anirudh R</strong>, Swetha M D, Vikhyath K B, Akshath G, A Nikhil Kumar, Chiranandan T M. Submitted to an IEEE conference.</dd>
+      <dt>My role</dt><dd>Conceived the project and lead it; co-supervise three junior students (Akshath G, A Nikhil Kumar, Chiranandan T M) with Dr. Swetha M D and Prof. Vikhyath K B; co-developed the routing engine and the Android app.</dd>
+      <dt>Period</dt><dd>Jun 2026 – present, alongside my job at Siemens Healthineers</dd>
+      <dt>Status</dt><dd>Being proposed to the Greater Bengaluru Authority (GBA) and the traffic police authorities</dd>
+      <dt>Code</dt><dd><a href="https://github.com/itsgeneric/BLRMap_Prototype">BLRMap_Prototype</a></dd>
+    </dl>
 
-  <div class="facts">
-    <div class="fact"><b>308,643</b><span>vertices in Bengaluru's road graph</span></div>
-    <div class="fact"><b>740,822</b><span>directed edges</span></div>
-    <div class="fact"><b>22 / 25</b><span>corridors with valid diverse alternatives (88%)</span></div>
-    <div class="fact"><b>3 days</b><span>of GPS field checks (five tracks)</span></div>
+    <div class="facts">
+      <div class="fact"><b>308,643</b><span>vertices in Bengaluru's road graph</span></div>
+      <div class="fact"><b>740,822</b><span>directed edges</span></div>
+      <div class="fact"><b>22 / 25</b><span>corridors with valid diverse alternatives (88%)</span></div>
+      <div class="fact"><b>3 days</b><span>of GPS field checks (five tracks)</span></div>
+    </div>
+
+    <h2>How it routes</h2>
+    <ul>
+      <li><strong>Turn-aware, state-expanded A*.</strong> A plain vertex-based search cannot charge for turns, so search states are directed edges (arrival at <em>v</em> from <em>u</em>). Each transition adds a turn penalty by deflection angle: 25 m for turns of 60° or more, 8 m for 30–60°, none below 30°.</li>
+      <li><strong>Road-class cost hierarchy.</strong> Each edge's length is multiplied by a road-class factor, from 3.00–4.00 for motorways and trunk roads and 2.00–2.20 for primary arterials down to 1.00 for residential streets, which steers two-wheelers away from congested arterials.</li>
+      <li><strong>Admissible heuristic.</strong> The smallest multiplier on the network is 0.80, so <em>h</em>(<em>v</em>) = 0.80 × haversine distance never overestimates, and the first route A* returns is optimal under this cost model.</li>
+      <li><strong>Alternative routes by perpendicular offsets.</strong> Instead of Yen's <em>K</em>-shortest paths, which tend to return near-copies of the same route, the generator displaces waypoints sideways from the origin–destination chord and keeps only candidates within 1.20× of the best route's length and at most 70% edge overlap.</li>
+      <li><strong>Dynamic mode.</strong> Live congestion from the Google Routes API adds penalties to slow segments; route snapshots are stored in MongoDB Atlas.</li>
+    </ul>
+
+    <h2>Results</h2>
+    <figure class="chart" data-chart='{"max":100,"unit":"%","decimals":0,"ticks":[0,25,50,75,100],"alt":"Median share of route length on arterial roads: BLRMap 14 to 21 percent, Google Maps 74 to 86 percent.","bars":[{"label":"BLRMap","from":14,"value":21,"hl":true},{"label":"Google Maps","from":74,"value":86}]}'>
+      <figcaption><span class="c-title">Median arterial-road share of routes</span><span class="c-sub">Lower means less of the route runs on major arterial corridors</span></figcaption>
+      <details><summary>Data table</summary>
+        <table><thead><tr><th>Router</th><th class="num">Median arterial share</th></tr></thead>
+        <tbody><tr><td>BLRMap</td><td class="num">14–21%</td></tr><tr><td>Google Maps</td><td class="num">74–86%</td></tr></tbody></table>
+      </details>
+    </figure>
+
+    <figure class="chart" data-chart='{"max":1,"unit":"","decimals":2,"ticks":[0,0.25,0.5,0.75,1],"alt":"Mean pairwise Jaccard diversity of alternative routes: perpendicular offsets 0.58, Yen K-shortest paths 0.35.","bars":[{"label":"Perpendicular offsets (ours)","value":0.58,"hl":true,"tip":"mean edge overlap 0.44"},{"label":"Yen’s K-shortest paths","value":0.35,"tip":"mean edge overlap 0.53"}]}'>
+      <figcaption><span class="c-title">How different the alternative routes are</span><span class="c-sub">Mean pairwise Jaccard diversity (higher is more distinct)</span></figcaption>
+      <details><summary>Data table</summary>
+        <table><thead><tr><th>Method</th><th class="num">Jaccard diversity</th><th class="num">Edge overlap</th></tr></thead>
+        <tbody><tr><td>Perpendicular offsets (ours)</td><td class="num">0.58</td><td class="num">0.44</td></tr><tr><td>Yen's K-shortest paths</td><td class="num">0.35</td><td class="num">0.53</td></tr></tbody></table>
+      </details>
+    </figure>
+
+    <p>Field validation with five GPS tracks recorded over three days showed consistent routes from day to day (mean cross-day deviation 3.4 m in the morning and 2.9 m in the evening) and validated real-time rerouting in dynamic mode.</p>
+
+    <h2>The system</h2>
+    <ul>
+      <li>Routing engine in Python behind a FastAPI service, deployed on an Azure VM.</li>
+      <li>Android app built with Next.js 15 and Capacitor 8.</li>
+      <li>Graph built from OpenStreetMap data for Bengaluru.</li>
+    </ul>
+
+    <h2>Leading the project</h2>
+    <p>This was a research problem of my own, proposed after I graduated. I co-supervised three junior students through it, from the literature review to a paper submitted to an IEEE conference, and co-developed the routing engine and the app with them.</p>
+    </article>
+    <nav class="toc" aria-label="On this page" hidden></nav>
   </div>
-
-  <h2>How it routes</h2>
-  <ul>
-    <li><strong>Turn-aware, state-expanded A*.</strong> A plain vertex-based search cannot charge for turns, so search states are directed edges (arrival at <em>v</em> from <em>u</em>). Each transition adds a turn penalty by deflection angle: 25 m for turns of 60° or more, 8 m for 30–60°, none below 30°.</li>
-    <li><strong>Road-class cost hierarchy.</strong> Each edge's length is multiplied by a road-class factor, from 3.00–4.00 for motorways and trunk roads and 2.00–2.20 for primary arterials down to 1.00 for residential streets, which steers two-wheelers away from congested arterials.</li>
-    <li><strong>Admissible heuristic.</strong> The smallest multiplier on the network is 0.80, so <em>h</em>(<em>v</em>) = 0.80 × haversine distance never overestimates, and the first route A* returns is optimal under this cost model.</li>
-    <li><strong>Alternative routes by perpendicular offsets.</strong> Instead of Yen's <em>K</em>-shortest paths, which tend to return near-copies of the same route, the generator displaces waypoints sideways from the origin–destination chord and keeps only candidates within 1.20× of the best route's length and at most 70% edge overlap.</li>
-    <li><strong>Dynamic mode.</strong> Live congestion from the Google Routes API adds penalties to slow segments; route snapshots are stored in MongoDB Atlas.</li>
-  </ul>
-
-  <h2>Results</h2>
-  <figure class="chart" data-chart='{"max":100,"unit":"%","decimals":0,"ticks":[0,25,50,75,100],"alt":"Median share of route length on arterial roads: BLRMap 14 to 21 percent, Google Maps 74 to 86 percent.","bars":[{"label":"BLRMap","from":14,"value":21,"hl":true},{"label":"Google Maps","from":74,"value":86}]}'>
-    <figcaption><span class="c-title">Median arterial-road share of routes</span><span class="c-sub">Lower means less of the route runs on major arterial corridors</span></figcaption>
-    <details><summary>Data table</summary>
-      <table><thead><tr><th>Router</th><th class="num">Median arterial share</th></tr></thead>
-      <tbody><tr><td>BLRMap</td><td class="num">14–21%</td></tr><tr><td>Google Maps</td><td class="num">74–86%</td></tr></tbody></table>
-    </details>
-  </figure>
-
-  <figure class="chart" data-chart='{"max":1,"unit":"","decimals":2,"ticks":[0,0.25,0.5,0.75,1],"alt":"Mean pairwise Jaccard diversity of alternative routes: perpendicular offsets 0.58, Yen K-shortest paths 0.35.","bars":[{"label":"Perpendicular offsets (ours)","value":0.58,"hl":true,"tip":"mean edge overlap 0.44"},{"label":"Yen’s K-shortest paths","value":0.35,"tip":"mean edge overlap 0.53"}]}'>
-    <figcaption><span class="c-title">How different the alternative routes are</span><span class="c-sub">Mean pairwise Jaccard diversity (higher is more distinct)</span></figcaption>
-    <details><summary>Data table</summary>
-      <table><thead><tr><th>Method</th><th class="num">Jaccard diversity</th><th class="num">Edge overlap</th></tr></thead>
-      <tbody><tr><td>Perpendicular offsets (ours)</td><td class="num">0.58</td><td class="num">0.44</td></tr><tr><td>Yen's K-shortest paths</td><td class="num">0.35</td><td class="num">0.53</td></tr></tbody></table>
-    </details>
-  </figure>
-
-  <p>Field validation with five GPS tracks recorded over three days showed consistent routes from day to day (mean cross-day deviation 3.4 m in the morning and 2.9 m in the evening) and validated real-time rerouting in dynamic mode.</p>
-
-  <h2>The system</h2>
-  <ul>
-    <li>Routing engine in Python behind a FastAPI service, deployed on an Azure VM.</li>
-    <li>Android app built with Next.js 15 and Capacitor 8.</li>
-    <li>Graph built from OpenStreetMap data for Bengaluru.</li>
-  </ul>
-
-  <h2>Leading the project</h2>
-  <p>This was a research problem of my own, proposed after I graduated. I co-supervised three junior students through it, from the literature review to a paper submitted to an IEEE conference, and co-developed the routing engine and the app with them.</p>
 </main>
 
 <footer class="site-footer">
-  <span>© 2026 Anirudh Raju · <a href="/">anirudhr.me</a></span>
-  <span>Last updated 9 December 2026</span>
+  <div class="foot">
+    <span>© 2026 Anirudh Raju · Last updated 9 December 2026</span>
+    <nav aria-label="Footer"><a href="/">Home</a><a href="/#research">Research</a><a href="/#publications">Publications</a><a href="/assets/cv/AnirudhRaju_CV.pdf">CV</a><a href="https://github.com/itsgeneric">GitHub</a></nav>
+  </div>
 </footer>
 </body>
 </html>
