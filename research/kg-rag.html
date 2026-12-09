@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where knowledge-graph RAG loses information · Anirudh Raju</title>
+<meta name="description" content="Two first-author IEEE papers by Anirudh R: comparing vector RAG, LLM-built knowledge-graph RAG and a plain LLM over 30,000+ documents, and recovering entities the extractor never declared (+26% factual accuracy).">
+<link rel="canonical" href="https://anirudhr.me/research/kg-rag.html">
+<meta property="og:title" content="Where knowledge-graph RAG loses information">
+<meta property="og:description" content="Vector RAG vs LLM-built knowledge-graph RAG vs a plain LLM, and recovering what extraction drops.">
+<meta property="og:url" content="https://anirudhr.me/research/kg-rag.html">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="/">Anirudh Raju</a>
+    <ul>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#research" aria-current="page">Research</a></li>
+      <li><a href="/#publications">Publications</a></li>
+      <li><a href="/#experience">Experience</a></li>
+      <li><a href="/assets/cv/AnirudhRaju_CV.pdf">CV</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" hidden></button>
+  </nav>
+</header>
+
+<main id="main" class="prose">
+  <div class="crumb"><a href="/#research">← Research</a></div>
+  <h1>Where knowledge-graph RAG loses information, and recovering some of it</h1>
+  <p class="lede">A knowledge graph built by an LLM should give a generator cleaner, more structured context than vector search. In our experiments it did the opposite, and the loss came from the extraction stage. A follow-up paper recovered part of what extraction dropped.</p>
+
+  <dl class="meta">
+    <dt>Papers</dt><dd><a href="https://doi.org/10.1109/IITCEE67948.2026.11394480">IEEE IITCEE 2026</a> and <a href="https://doi.org/10.1109/CICN67655.2025.11368193">IEEE CICN 2025</a>, both first author</dd>
+    <dt>Period</dt><dd>Nov 2024 – Feb 2026 (also my final-year capstone; grade O)</dd>
+    <dt>With</dt><dd>Aman Fayazahmed Soudagar; supervised by Dr. Swetha M D (first paper) and Dr. Chayadevi M L, Head of Department (second paper)</dd>
+    <dt>Code</dt><dd><a href="https://github.com/itsgeneric/Classical-RAG-for-Semantic-Search-and-Quantum-Modules-for-Research-Evaluation">Classical-RAG-for-Semantic-Search…</a> · <a href="https://github.com/itsgeneric/Ethical-RAG-Scrapers">Ethical-RAG-Scrapers</a></dd>
+  </dl>
+
+  <div class="facts">
+    <div class="fact"><b>30,000+</b><span>documents, collected with robots.txt-compliant scrapers</span></div>
+    <div class="fact"><b>150</b><span>hand-written evaluation queries</span></div>
+    <div class="fact"><b>3</b><span>pipelines, one shared generator (Llama-4 Scout)</span></div>
+    <div class="fact"><b>+26%</b><span>factual accuracy after recovering undeclared entities</span></div>
+  </div>
+
+  <h2>The comparison</h2>
+  <p>I built three pipelines that differ only in how they retrieve context, and gave all three the same generator:</p>
+  <ul>
+    <li><strong>Vector RAG:</strong> dense retrieval over a MongoDB vector index.</li>
+    <li><strong>Knowledge-graph RAG:</strong> an LLM (Qwen3) extracts entities and relations into a Neo4j graph, which is traversed at query time.</li>
+    <li><strong>Plain LLM:</strong> no retrieval, as a baseline.</li>
+  </ul>
+  <p>Human judges rated the answers. The knowledge graph came last on factual accuracy, and I traced the loss to the extraction stage: information was being lost when the LLM turned documents into a graph, before retrieval ever ran.</p>
+
+  <figure class="chart" data-chart='{"max":5,"unit":"","decimals":2,"ticks":[0,1,2,3,4,5],"tickUnit":"","alt":"Human-rated factual accuracy out of 5: vector RAG 3.83, plain LLM 3.63, knowledge-graph RAG with recovered entities 3.28, knowledge-graph RAG 2.59.","note":"The recovered-entity graph is from the follow-up paper, on the same 150 queries.","bars":[{"label":"Vector RAG","value":3.83},{"label":"Plain LLM","value":3.63},{"label":"KG-RAG + recovered entities","value":3.28,"hl":true,"tip":"follow-up paper (IEEE CICN 2025)"},{"label":"KG-RAG","value":2.59,"tip":"loss traced to extraction"}]}'>
+    <figcaption><span class="c-title">Human-rated factual accuracy</span><span class="c-sub">Human rating out of 5 over 150 queries; same generator for every pipeline</span></figcaption>
+    <details><summary>Data table</summary>
+      <table><thead><tr><th>Pipeline</th><th class="num">Factual accuracy (/5)</th></tr></thead>
+      <tbody><tr><td>Vector RAG</td><td class="num">3.83</td></tr><tr><td>Plain LLM</td><td class="num">3.63</td></tr><tr><td>KG-RAG + recovered entities</td><td class="num">3.28</td></tr><tr><td>KG-RAG</td><td class="num">2.59</td></tr></tbody></table>
+    </details>
+  </figure>
+
+  <p><strong>A note on metrics.</strong> BLEU and ROUGE scored the plain LLM highest, even though the judges ranked it below vector RAG: a warning against relying on n-gram metrics to evaluate RAG.</p>
+
+  <h2>Recovering what extraction drops</h2>
+  <p>I found that the extraction model (Qwen3-Coder-480B) kept producing relations to entities it had never declared in its own output. Instead of discarding those relations, the second paper detects the implicitly mentioned entities and adds them to the graph, an approach we called <em>constructive hallucination</em>.</p>
+
+  <figure class="chart" data-chart='{"max":40,"unit":"%","decimals":0,"ticks":[0,10,20,30,40],"alt":"Relative improvement after recovering undeclared entities: factual accuracy +26%, coherence +32%, completeness +22%, helpfulness +25%.","bars":[{"label":"Factual accuracy","value":26,"hl":true,"tip":"2.59 → 3.28 out of 5"},{"label":"Coherence","value":32,"hl":true},{"label":"Completeness","value":22,"hl":true},{"label":"Helpfulness","value":25,"hl":true}]}'>
+    <figcaption><span class="c-title">Improvement from recovering undeclared entities</span><span class="c-sub">Relative change in human ratings over the same 150 queries</span></figcaption>
+    <details><summary>Data table</summary>
+      <table><thead><tr><th>Measure</th><th class="num">Change</th></tr></thead>
+      <tbody><tr><td>Factual accuracy (2.59 → 3.28)</td><td class="num">+26%</td></tr><tr><td>Coherence</td><td class="num">+32%</td></tr><tr><td>Completeness</td><td class="num">+22%</td></tr><tr><td>Helpfulness</td><td class="num">+25%</td></tr></tbody></table>
+    </details>
+  </figure>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li>One extraction model and one corpus, so I am careful about how far these conclusions generalise.</li>
+    <li>The recovered graph closes part of the gap to vector RAG (3.28 vs 3.83), not all of it.</li>
+  </ul>
+
+  <h2>Why it matters, and what's next</h2>
+  <p>The results convinced me that extraction errors carry useful signal, and that we lack principled ways to decide what an LLM should be trusted to add to a knowledge graph. Many organisations cannot send documents to hosted models, so extraction runs on small local models, as it did when I built a production knowledge graph at Kreat. The question I want to pursue next: <strong>can an extractor's own errors show where a continuously updated graph is starting to drift from its sources, and which facts need re-verifying?</strong></p>
+
+  <p class="small muted">The first paper also proposes quantum NLP modules for the ambiguity failures it found; that line of work continues in <a href="/research/qrag.html">QRAG</a>.</p>
+</main>
+
+<footer class="site-footer">
+  <span>© 2026 Anirudh Raju · <a href="/">anirudhr.me</a></span>
+  <span>Last updated 9 December 2026</span>
+</footer>
+</body>
+</html>
