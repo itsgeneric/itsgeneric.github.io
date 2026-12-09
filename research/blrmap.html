@@ -62,7 +62,7 @@
   <div class="wrap article-grid">
     <article class="prose">
   <dl class="meta">
-      <dt>Paper</dt><dd><em>Two-Wheeler-Aware Route Planning for Urban Commute.</em> <strong>Anirudh R</strong>, Swetha M D, Vikhyath K B, Akshath G, A Nikhil Kumar, Chiranandan T M. Submitted to an IEEE conference.</dd>
+      <dt>Paper</dt><dd><em>Design and Empirical Evaluation of a Two-Wheeler-Aware Routing Framework for Urban Road Networks.</em> <strong>Anirudh R</strong>, Swetha Mysore, Vikhyath K B, A Nikhil Kumar, Akshath G, Chiranandan T M. Submitted to an IEEE conference.</dd>
       <dt>My role</dt><dd>Conceived the project and lead it; co-supervise three junior students (Akshath G, A Nikhil Kumar, Chiranandan T M) with Dr. Swetha M D and Prof. Vikhyath K B; co-developed the routing engine and the Android app.</dd>
       <dt>Period</dt><dd>Jun 2026 – present, alongside my job at Siemens Healthineers</dd>
       <dt>Status</dt><dd>Being proposed to the Greater Bengaluru Authority (GBA) and the traffic police authorities</dd>
@@ -72,37 +72,41 @@
     <div class="facts">
       <div class="fact"><b>308,643</b><span>vertices in Bengaluru's road graph</span></div>
       <div class="fact"><b>740,822</b><span>directed edges</span></div>
-      <div class="fact"><b>22 / 25</b><span>corridors with valid diverse alternatives (88%)</span></div>
+      <div class="fact"><b>175</b><span>origin–destination pairs evaluated</span></div>
       <div class="fact"><b>3 days</b><span>of GPS field checks (five tracks)</span></div>
     </div>
 
     <h2>How it routes</h2>
     <ul>
       <li><strong>Turn-aware, state-expanded A*.</strong> A plain vertex-based search cannot charge for turns, so search states are directed edges (arrival at <em>v</em> from <em>u</em>). Each transition adds a turn penalty by deflection angle: 25 m for turns of 60° or more, 8 m for 30–60°, none below 30°.</li>
-      <li><strong>Road-class cost hierarchy.</strong> Each edge's length is multiplied by a road-class factor, from 3.00–4.00 for motorways and trunk roads and 2.00–2.20 for primary arterials down to 1.00 for residential streets, which steers two-wheelers away from congested arterials.</li>
+      <li><strong>Road-class cost hierarchy.</strong> Each edge's length is multiplied by a road-class factor, from 2.50–4.00 for motorways and trunk roads and 2.00–2.20 for primary arterials down to 1.00 for residential streets, which steers two-wheelers away from congested arterials.</li>
       <li><strong>Admissible heuristic.</strong> The smallest multiplier on the network is 0.80, so <em>h</em>(<em>v</em>) = 0.80 × haversine distance never overestimates, and the first route A* returns is optimal under this cost model.</li>
-      <li><strong>Alternative routes by perpendicular offsets.</strong> Instead of Yen's <em>K</em>-shortest paths, which tend to return near-copies of the same route, the generator displaces waypoints sideways from the origin–destination chord and keeps only candidates within 1.20× of the best route's length and at most 70% edge overlap.</li>
-      <li><strong>Dynamic mode.</strong> Live congestion from the Google Routes API adds penalties to slow segments; route snapshots are stored in MongoDB Atlas.</li>
+      <li><strong>Alternative routes by perpendicular offsets.</strong> The generator displaces waypoints 150 m and 300 m to either side of the origin–destination line, routes through each, and keeps only candidates within 1.20× of the primary route's length and at most 70% edge overlap.</li>
+      <li><strong>Dynamic mode.</strong> Road segments that the Google Routes API reports as jammed are penalised; route snapshots are stored in MongoDB Atlas. Shortest mode ignores road class and traffic and serves as the baseline.</li>
     </ul>
 
     <h2>Results</h2>
-    <figure class="chart" data-chart='{"max":100,"unit":"%","decimals":0,"ticks":[0,25,50,75,100],"alt":"Median share of route length on arterial roads: BLRMap 14 to 21 percent, Google Maps 74 to 86 percent.","bars":[{"label":"BLRMap","from":14,"value":21,"hl":true},{"label":"Google Maps","from":74,"value":86}]}'>
-      <figcaption><span class="c-title">Median arterial-road share of routes</span><span class="c-sub">Lower means less of the route runs on major arterial corridors</span></figcaption>
+    <p>Both modes were run on 175 Bengaluru origin–destination pairs (25 hand-selected locality pairs and 150 random pairs) without live traffic.</p>
+
+    <figure class="chart" data-chart='{"max":100,"unit":"%","decimals":1,"ticks":[0,25,50,75,100],"alt":"Share of route length on major roads over 175 pairs: Dynamic mode 18.7 percent, Shortest mode 48.8 percent.","bars":[{"label":"Dynamic mode","value":18.7,"hl":true},{"label":"Shortest mode","value":48.8}]}'>
+      <figcaption><span class="c-title">Share of route length on major roads</span><span class="c-sub">Secondary roads and above; 175 origin–destination pairs</span></figcaption>
       <details><summary>Data table</summary>
-        <table><thead><tr><th>Router</th><th class="num">Median arterial share</th></tr></thead>
-        <tbody><tr><td>BLRMap</td><td class="num">14–21%</td></tr><tr><td>Google Maps</td><td class="num">74–86%</td></tr></tbody></table>
+        <table><thead><tr><th>Mode</th><th class="num">Major-road share</th></tr></thead>
+        <tbody><tr><td>Dynamic mode</td><td class="num">18.7%</td></tr><tr><td>Shortest mode</td><td class="num">48.8%</td></tr></tbody></table>
       </details>
     </figure>
 
-    <figure class="chart" data-chart='{"max":1,"unit":"","decimals":2,"ticks":[0,0.25,0.5,0.75,1],"alt":"Mean pairwise Jaccard diversity of alternative routes: perpendicular offsets 0.58, Yen K-shortest paths 0.35.","bars":[{"label":"Perpendicular offsets (ours)","value":0.58,"hl":true,"tip":"mean edge overlap 0.44"},{"label":"Yen’s K-shortest paths","value":0.35,"tip":"mean edge overlap 0.53"}]}'>
-      <figcaption><span class="c-title">How different the alternative routes are</span><span class="c-sub">Mean pairwise Jaccard diversity (higher is more distinct)</span></figcaption>
+    <figure class="chart" data-chart='{"max":1.5,"unit":"","decimals":2,"ticks":[0,0.5,1,1.5],"alt":"Traffic signals passed per trip over 175 pairs: Dynamic mode 0.77, Shortest mode 1.24.","bars":[{"label":"Dynamic mode","value":0.77,"hl":true},{"label":"Shortest mode","value":1.24}]}'>
+      <figcaption><span class="c-title">Traffic signals passed per trip</span><span class="c-sub">38% fewer with Dynamic mode (p &lt; 0.001); OpenStreetMap signal tags undercount real signals</span></figcaption>
       <details><summary>Data table</summary>
-        <table><thead><tr><th>Method</th><th class="num">Jaccard diversity</th><th class="num">Edge overlap</th></tr></thead>
-        <tbody><tr><td>Perpendicular offsets (ours)</td><td class="num">0.58</td><td class="num">0.44</td></tr><tr><td>Yen's K-shortest paths</td><td class="num">0.35</td><td class="num">0.53</td></tr></tbody></table>
+        <table><thead><tr><th>Mode</th><th class="num">Signals per trip</th></tr></thead>
+        <tbody><tr><td>Dynamic mode</td><td class="num">0.77</td></tr><tr><td>Shortest mode</td><td class="num">1.24</td></tr></tbody></table>
       </details>
     </figure>
 
-    <p>Field validation with five GPS tracks recorded over three days showed consistent routes from day to day (mean cross-day deviation 3.4 m in the morning and 2.9 m in the evening) and validated real-time rerouting in dynamic mode.</p>
+    <p>The trade-off is 7% more distance and more sharp turns (21.0 vs 11.4 per trip). The alternative generator found at least one route within the detour and overlap limits on 88.6% of pairs. Whether the route changes save travel time has not been measured yet; paired field tests of the two modes are the next step.</p>
+
+    <p>Five GPS-recorded journeys by one rider over three days showed consistent routes from day to day (mean cross-day deviation 3.4 m in the morning and 2.9 m in the afternoon); one afternoon path followed a real-time rerouting by the framework.</p>
 
     <h2>The system</h2>
     <ul>

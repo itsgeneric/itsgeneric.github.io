@@ -232,8 +232,8 @@
             <p>Turn-aware A* over Bengaluru's OpenStreetMap graph with a road-class cost hierarchy, plus an Android app. My own research problem, run with three junior students; now being proposed to the city's authorities.</p>
             <div class="f-stats">
               <div><b>308K</b>vertices · 740K edges</div>
-              <div><b>0.58 vs 0.35</b>route diversity</div>
-              <div><b>88%</b>of 25 corridors</div>
+              <div><b>38%</b>fewer traffic signals</div>
+              <div><b>19% vs 49%</b>major-road share</div>
             </div>
             <span class="more">Read the project <span class="arrow" aria-hidden="true">→</span></span>
           </div>
@@ -379,15 +379,15 @@
         <li class="pub" data-kind="submitted" data-reveal>
           <div class="venue-badge pending"><b>Conference</b><small>Submitted</small></div>
           <div>
-            <span class="title">Two-Wheeler-Aware Route Planning for Urban Commute</span>
-            <span class="authors"><span class="me">Anirudh R</span>, Swetha M D, Vikhyath K B, Akshath G, A Nikhil Kumar, Chiranandan T M</span>
+            <span class="title">Design and Empirical Evaluation of a Two-Wheeler-Aware Routing Framework for Urban Road Networks</span>
+            <span class="authors"><span class="me">Anirudh R</span>, Swetha Mysore, Vikhyath K B, A Nikhil Kumar, Akshath G, Chiranandan T M</span>
             <span class="venue">Submitted to an IEEE conference</span>
             <div class="btns">
               <button type="button" data-panel="p5-sum">Summary</button>
               <a href="https://github.com/itsgeneric/BLRMap_Prototype">Code</a>
               <a href="/research/blrmap.html">Project</a>
             </div>
-            <div class="panel" id="p5-sum" hidden><blockquote>A routing system for two-wheelers in Bengaluru: turn-aware, state-expanded A* over the city's OpenStreetMap network with a road-class cost hierarchy, and a perpendicular-offset generator for topologically distinct alternative routes (mean Jaccard diversity 0.58 vs 0.35 for Yen's K-shortest paths).</blockquote></div>
+            <div class="panel" id="p5-sum" hidden><blockquote>A routing system for two-wheelers in Bengaluru: turn-aware, state-expanded A* over the city's OpenStreetMap network with road-class, turn and congestion costs, and a perpendicular-offset generator of alternative routes. On 175 origin–destination pairs, routes passed 38% fewer traffic signals than shortest-distance routes and used major roads for 19% rather than 49% of their length, at 7% more distance; the generator found a valid alternative on 88.6% of pairs. Travel-time savings are not yet measured.</blockquote></div>
           </div>
         </li>
       </ol>
