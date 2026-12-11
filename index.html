@@ -11,7 +11,12 @@
 <meta property="og:title" content="Anirudh Raju (Anirudh R)">
 <meta property="og:description" content="Retrieval-augmented generation, knowledge graphs and hybrid quantum-classical NLP. Publications, research, experience and CV.">
 <meta property="og:url" content="https://anirudhr.me/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://anirudhr.me/assets/img/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anirudh Raju: retrieval, knowledge graphs and quantum NLP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://anirudhr.me/assets/img/og-card.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0f14" media="(prefers-color-scheme: dark)">
@@ -27,6 +32,7 @@
   "name": "Anirudh Raju",
   "alternateName": "Anirudh R",
   "url": "https://anirudhr.me/",
+  "image": "https://anirudhr.me/assets/img/anirudh-320.jpg",
   "email": "mailto:anirudhraju7@gmail.com",
   "jobTitle": "Graduate Engineer Trainee",
   "worksFor": { "@type": "Organization", "name": "Siemens Healthineers" },
@@ -45,10 +51,10 @@
     <a class="brand" href="/"><span class="mark" aria-hidden="true">AR</span>Anirudh Raju</a>
     <ul id="nav-links">
       <li><a href="#about">About</a></li>
+      <li><a href="#news">News</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#experience">Experience</a></li>
-      <li><a href="#news">News</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="cv-btn" href="/assets/cv/AnirudhRaju_CV.pdf" aria-label="CV (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg><span>CV</span></a>
@@ -65,7 +71,7 @@
     <canvas class="hero-net" aria-hidden="true"></canvas>
     <div class="wrap hero-grid">
       <div>
-        <p class="status rise"><span class="dot" aria-hidden="true"></span>I am applying to graduate programmes in computer science for <strong>Fall&nbsp;2027</strong></p>
+        <p class="status rise"><span class="dot" aria-hidden="true"></span><span class="st-long">I am applying to graduate programmes in computer science for</span><span class="st-short">Applying to CS graduate programmes for</span> <strong>Fall&nbsp;2027</strong></p>
         <h1 id="hero-h" class="rise" style="--d:.08s">Anirudh Raju</h1>
         <p class="hero-aka rise" style="--d:.14s">Published as <strong>Anirudh R</strong> · Graduate Engineer Trainee, Siemens Healthineers · Bengaluru, India</p>
         <p class="hero-lead rise" style="--d:.2s">I build retrieval and reasoning systems for large language models, and I study <em>where they lose information.</em></p>
@@ -79,9 +85,10 @@
 
       <aside class="profile rise" style="--d:.3s" aria-label="At a glance">
         <div class="profile-top">
-          <!-- To use a photo: replace this div with
-               <img class="avatar" src="/assets/img/anirudh.jpg" alt="Anirudh Raju" width="160" height="160"> -->
-          <div class="avatar" aria-hidden="true">AR</div>
+          <picture>
+            <source type="image/webp" srcset="/assets/img/anirudh-160.webp 1x, /assets/img/anirudh-320.webp 2x">
+            <img class="avatar photo" src="/assets/img/anirudh-160.jpg" srcset="/assets/img/anirudh-320.jpg 2x" alt="Photo of Anirudh Raju" width="160" height="160" decoding="async" fetchpriority="low">
+          </picture>
           <div><b>Anirudh Raju</b><span>Bengaluru, India</span></div>
         </div>
         <dl>
@@ -147,6 +154,34 @@
         <li data-reveal><span class="qn" aria-hidden="true">01</span><strong>Keeping a knowledge graph honest.</strong>How can a graph that a small local model keeps updating be kept from drifting away from its sources? My second paper suggests that an extractor's own errors, such as relations to entities it never declared, carry a signal that could show where a graph is starting to drift and which facts need re-verifying.</li>
         <li data-reveal style="--d:.08s"><span class="qn" aria-hidden="true">02</span><strong>The classical–quantum boundary in structured retrieval.</strong>In our study, accuracy fell from 76.67% to 38.2% when the entanglement was removed. Approximate tensor-network contraction can simulate these circuits classically, but its cost grows with entanglement; finding where it becomes intractable would show which parts are worth running on quantum hardware.</li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ===================================================== NEWS -->
+  <section id="news" class="section" aria-labelledby="news-h">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">News</span>
+        <h2 id="news-h">Recent updates</h2>
+      </div>
+      <div data-reveal>
+        <ul class="plain news">
+          <li><time datetime="2026-12">Dec 2026</time><span>BLRMap, our two-wheeler-aware routing system, is being proposed to the Greater Bengaluru Authority and the traffic police authorities.</span></li>
+          <li><time datetime="2026-10">Oct 2026</time><span>Designed and taught hands-on Healthcare AI workshops as a guest lecturer at IIHMR Bengaluru.</span></li>
+          <li><time datetime="2026-09">Sep 2026</time><span>Received my degree: B.E. with Honours in Computer Science and Engineering (VTU), CGPA 9.21/10.</span></li>
+          <li><time datetime="2026-08">Aug 2026</time><span>Joined the SyngoOne deployment team at Siemens Healthineers as a Graduate Engineer Trainee.</span></li>
+          <li><time datetime="2026-06">Jun 2026</time><span>Started <a href="/research/blrmap.html">BLRMap</a> with three junior students.</span></li>
+        </ul>
+        <ul class="plain news news-more" id="news-older" hidden>
+          <li><time datetime="2026-01">Jan 2026</time><span>Paper published at IEEE IITCEE 2026, Bengaluru: <em>Classical RAG for Semantic Search &amp; Quantum Modules for Research Evaluation</em>.</span></li>
+          <li><time datetime="2026-01">Jan 2026</time><span>Joined Siemens Healthineers as a Technical Intern (SyngoDynamics central tools team).</span></li>
+          <li><time datetime="2025-12">Dec 2025</time><span>Paper published at IEEE CICN 2025, Goa: <em>LLM Hallucinations for RAG and KG Enhancement</em>.</span></li>
+          <li><time datetime="2025-12">Dec 2025</time><span>Demonstrated Kreat's R&amp;D platform to engineering leaders at Mahindra Research Valley, who agreed to a proof of concept.</span></li>
+          <li><time datetime="2025-11">Nov 2025</time><span>Paper published at IEEE CSITSS 2025, Bengaluru: <em>Face Recognition Models for Social Media</em>.</span></li>
+          <li><time datetime="2025-07">Jul 2025</time><span>Joined Kreat Innovations as an AI/ML Engineer intern.</span></li>
+        </ul>
+        <button class="text-btn" type="button" data-more="news-older" data-label="Show older news" aria-expanded="false" hidden>Show older news</button>
+      </div>
     </div>
   </section>
 
@@ -244,7 +279,7 @@
       <div class="projects">
         <a class="project" href="https://github.com/itsgeneric/ragqrag" data-reveal>
           <span class="p-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>ragqrag<span class="arrow" aria-hidden="true">↗</span></span>
-          Web front end and CI/CD for my capstone's RAG/QRAG research demo (React + Vite, Python back end). The Azure deployment is paused; a lightweight demo is being prepared.
+          My capstone's RAG/QRAG research app (React + Vite, FastAPI) with CI/CD to Azure. The query service is retired; a static site in the repo now walks through the pipelines and results.
         </a>
         <a class="project" href="https://github.com/itsgeneric/Ethical-RAG-Scrapers" data-reveal style="--d:.05s">
           <span class="p-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>Ethical-RAG-Scrapers<span class="arrow" aria-hidden="true">↗</span></span>
@@ -256,11 +291,11 @@
         </a>
         <a class="project" href="https://github.com/itsgeneric/eduimagegenerator" data-reveal style="--d:.15s">
           <span class="p-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>eduimagegenerator<span class="arrow" aria-hidden="true">↗</span></span>
-          Flask app that finds diagrams for school topics across all grades and explains them with Llama 3.3.
+          Lumen: labelled diagrams, a grade-level explanation, a concept map, flashcards and a quiz for any school topic, plus a printable worksheet (FastAPI, Llama 3.3, FLUX).
         </a>
         <a class="project" href="https://github.com/itsgeneric/aichatbot" data-reveal style="--d:.2s">
           <span class="p-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>aichatbot<span class="arrow" aria-hidden="true">↗</span></span>
-          A chatbot that analyses any website, with a small CRM follow-up feature.
+          Siteseer: crawls a website politely, scores its SEO, security headers and accessibility, and answers questions with citations to the exact page (FastAPI, BM25, LLM).
         </a>
       </div>
     </div>
@@ -284,7 +319,7 @@
         <li class="pub" data-kind="peer" data-reveal>
           <div class="venue-badge"><b>IITCEE</b><span>2026</span><small>IEEE</small></div>
           <div>
-            <span class="title">Classical RAG for Semantic Search &amp; Quantum Modules for Research Evaluation</span>
+            <span class="title">Classical RAG for Semantic Search &amp; Quantum Modules for Research Evaluation<span class="first-tag">First author</span></span>
             <span class="authors"><span class="me">Anirudh R</span>, Aman Fayazahmed Soudagar, Swetha M D</span>
             <span class="venue">2026 International Conference on Intelligent and Innovative Technologies in Computing, Electrical and Electronics (IITCEE), IEEE, pp. 1–6</span>
             <div class="btns">
@@ -311,7 +346,7 @@
         <li class="pub" data-kind="peer" data-reveal>
           <div class="venue-badge"><b>CICN</b><span>2025</span><small>IEEE</small></div>
           <div>
-            <span class="title">LLM Hallucinations for RAG and KG Enhancement</span>
+            <span class="title">LLM Hallucinations for RAG and KG Enhancement<span class="first-tag">First author</span></span>
             <span class="authors"><span class="me">Anirudh R</span>, Aman Fayazahmed Soudagar, Chayadevi M L</span>
             <span class="venue">2025 IEEE 17th International Conference on Computational Intelligence and Communication Networks (CICN), IEEE, pp. 1464–1469</span>
             <div class="btns">
@@ -337,7 +372,7 @@
         <li class="pub" data-kind="peer" data-reveal>
           <div class="venue-badge"><b>CSITSS</b><span>2025</span><small>IEEE</small></div>
           <div>
-            <span class="title">Face Recognition Models for Social Media</span>
+            <span class="title">Face Recognition Models for Social Media<span class="first-tag">First author</span></span>
             <span class="authors"><span class="me">Anirudh R</span>, Dikshith Manjunatha, Manjunatha S</span>
             <span class="venue">2025 9th International Conference on Computational System and Information Technology for Sustainable Solutions (CSITSS), IEEE, pp. 1–5</span>
             <div class="btns">
@@ -379,7 +414,7 @@
         <li class="pub" data-kind="submitted" data-reveal>
           <div class="venue-badge pending"><b>Conference</b><small>Submitted</small></div>
           <div>
-            <span class="title">Design and Empirical Evaluation of a Two-Wheeler-Aware Routing Framework for Urban Road Networks</span>
+            <span class="title">Design and Empirical Evaluation of a Two-Wheeler-Aware Routing Framework for Urban Road Networks<span class="first-tag">First author</span></span>
             <span class="authors"><span class="me">Anirudh R</span>, Swetha Mysore, Vikhyath K B, A Nikhil Kumar, Akshath G, Chiranandan T M</span>
             <span class="venue">Submitted to an IEEE conference</span>
             <div class="btns">
@@ -472,34 +507,6 @@
     </div>
   </section>
 
-  <!-- ===================================================== NEWS -->
-  <section id="news" class="section" aria-labelledby="news-h">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <span class="eyebrow">News</span>
-        <h2 id="news-h">Recent updates</h2>
-      </div>
-      <div data-reveal>
-        <ul class="plain news">
-          <li><time datetime="2026-12">Dec 2026</time><span>BLRMap, our two-wheeler-aware routing system, is being proposed to the Greater Bengaluru Authority and the traffic police authorities.</span></li>
-          <li><time datetime="2026-10">Oct 2026</time><span>Designed and taught hands-on Healthcare AI workshops as a guest lecturer at IIHMR Bengaluru.</span></li>
-          <li><time datetime="2026-09">Sep 2026</time><span>Received my degree: B.E. with Honours in Computer Science and Engineering (VTU), CGPA 9.21/10.</span></li>
-          <li><time datetime="2026-08">Aug 2026</time><span>Joined the SyngoOne deployment team at Siemens Healthineers as a Graduate Engineer Trainee.</span></li>
-          <li><time datetime="2026-06">Jun 2026</time><span>Started <a href="/research/blrmap.html">BLRMap</a> with three junior students.</span></li>
-        </ul>
-        <ul class="plain news news-more" id="news-older" hidden>
-          <li><time datetime="2026-01">Jan 2026</time><span>Paper published at IEEE IITCEE 2026, Bengaluru: <em>Classical RAG for Semantic Search &amp; Quantum Modules for Research Evaluation</em>.</span></li>
-          <li><time datetime="2026-01">Jan 2026</time><span>Joined Siemens Healthineers as a Technical Intern (SyngoDynamics central tools team).</span></li>
-          <li><time datetime="2025-12">Dec 2025</time><span>Paper published at IEEE CICN 2025, Goa: <em>LLM Hallucinations for RAG and KG Enhancement</em>.</span></li>
-          <li><time datetime="2025-12">Dec 2025</time><span>Demonstrated Kreat's R&amp;D platform to engineering leaders at Mahindra Research Valley, who agreed to a proof of concept.</span></li>
-          <li><time datetime="2025-11">Nov 2025</time><span>Paper published at IEEE CSITSS 2025, Bengaluru: <em>Face Recognition Models for Social Media</em>.</span></li>
-          <li><time datetime="2025-07">Jul 2025</time><span>Joined Kreat Innovations as an AI/ML Engineer intern.</span></li>
-        </ul>
-        <button class="text-btn" type="button" data-more="news-older" data-label="Show older news" aria-expanded="false" hidden>Show older news</button>
-      </div>
-    </div>
-  </section>
-
   <!-- ===================================================== SKILLS -->
   <section id="skills" class="section" aria-labelledby="skills-h">
     <div class="wrap">
@@ -536,7 +543,7 @@
 
 <footer class="site-footer">
   <div class="foot">
-    <span>© 2026 Anirudh Raju · Last updated 9 December 2026</span>
+    <span>© 2026 Anirudh Raju · Last updated 11 December 2026</span>
     <nav aria-label="Footer"><a href="#research">Research</a><a href="#publications">Publications</a><a href="/assets/cv/AnirudhRaju_CV.pdf">CV</a><a href="https://github.com/itsgeneric">GitHub</a></nav>
   </div>
 </footer>

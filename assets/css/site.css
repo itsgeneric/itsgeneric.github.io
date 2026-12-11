@@ -622,3 +622,59 @@ figure.chart td.num, figure.chart th.num { text-align: right; font-variant-numer
   .f-stats b { font-size: 1.25rem; margin: 0; flex: none; }
   .status { font-size: .76rem; }
 }
+
+/* ---------- photo, status, author tags (Dec 2026) ---------- */
+.profile-top picture { flex: none; display: block; line-height: 0; }
+.avatar.photo { display: block; background: var(--surface-2, var(--chip)); object-fit: cover; object-position: 50% 30%; }
+.st-short { display: none; }
+.first-tag {
+  display: inline-block; vertical-align: .18em; margin-left: .5rem; padding: .12rem .45rem; border-radius: 6px;
+  font-family: var(--sans, inherit); font-size: .66rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft); white-space: nowrap;
+}
+
+/* ---------- responsive polish ---------- */
+@media (max-width: 900px) {
+  /* five stats in one row on tablets instead of a 2-column grid with an orphan */
+  .stats-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .stat, .stat:first-child, .stat:nth-child(even) { padding: 1.3rem .9rem; border-top: 0; border-left: 1px solid var(--rule); }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.2rem); }
+  .stat span { font-size: .78rem; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  /* profile card spans the width: lay its facts out in three columns */
+  .profile dl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+  .socials { max-width: 26rem; }
+}
+@media (max-width: 600px) {
+  /* phones: 2 + 3 layout, no orphan */
+  .stats-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .stat, .stat:first-child, .stat:nth-child(even) { grid-column: span 2; padding: 1.1rem .75rem 1.1rem .9rem; border-left: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+  .stat:nth-child(-n+2) { grid-column: span 3; border-top: 0; }
+  .stat:nth-child(1), .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  .stat b { font-size: 1.9rem; }
+  .stat span { font-size: .76rem; }
+  .hero h1 { font-size: clamp(2.5rem, 1.6rem + 6vw, 3.2rem); }
+  .hero-lead { font-size: 1.32rem; }
+  .profile { padding: 1.3rem; }
+}
+@media (max-width: 480px) {
+  .st-long { display: none; }
+  .st-short { display: inline; }
+  .status { padding: .34rem .8rem .34rem .65rem; }
+}
+@media (max-width: 420px) {
+  .nav { padding: .65rem 1rem; gap: .5rem; }
+  .brand { font-size: .88rem; gap: .5rem; }
+  .brand .mark { width: 1.85rem; height: 1.85rem; font-size: .88rem; }
+  .actions .btn { padding: .65rem 1rem; }
+  .wrap { padding-left: 1.1rem; padding-right: 1.1rem; }
+}
+@media (max-width: 340px) {
+  .brand { font-size: 0; gap: 0; }
+  .brand .mark { font-size: .88rem; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: 2.5rem 0 2.5rem; }
+}
