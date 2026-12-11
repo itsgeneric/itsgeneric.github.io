@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QRAG: syntactic ambiguity on quantum hardware · Anirudh Raju</title>
-<meta name="description" content="QRAG: grammar-structured quantum circuits for the syntactic ambiguity that similarity-based retrievers collapse, run on IBM's 156-qubit Heron r2 processor. 76.67% top-1 accuracy vs 44.67% for a cross-encoder reranker. Submitted for journal publication.">
+<meta name="description" content="QRAG: grammar-structured quantum circuits for syntactic ambiguity, run on IBM's 156-qubit Heron r2 processor, and an audit that withdrew the accuracy figures and kept only measured results.">
 <link rel="canonical" href="https://anirudhr.me/research/qrag.html">
 <meta property="og:title" content="QRAG: syntactic ambiguity on quantum hardware">
-<meta property="og:description" content="Grammar-structured quantum circuits on IBM's 156-qubit Heron r2 for syntactic disambiguation in retrieval.">
+<meta property="og:description" content="Grammar-structured quantum circuits on IBM's 156-qubit Heron r2, and what an audit of the pipeline found.">
 <meta property="og:url" content="https://anirudhr.me/research/qrag.html">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -42,9 +42,9 @@
     <div class="wrap page-hero-grid">
       <div>
         <div class="crumb rise"><a href="/#research"><span class="arrow" aria-hidden="true">←</span> All research</a></div>
-        <span class="kicker rise" style="--d:.05s">Quantum NLP · IBM hardware · submitted</span>
+        <span class="kicker rise" style="--d:.05s">Quantum NLP · IBM hardware · in preparation</span>
         <h1 class="rise" style="--d:.1s">QRAG: syntactic ambiguity on a 156-qubit quantum processor</h1>
-        <p class="lede rise" style="--d:.18s">Similarity-based retrievers score text commutatively, so competing readings of an ambiguous sentence collapse into nearly the same score. QRAG routes ambiguous queries to small quantum circuits whose entanglement follows the sentence's grammar, and runs them on real IBM hardware.</p>
+        <p class="lede rise" style="--d:.18s">QRAG sent ambiguous queries to small quantum circuits whose entanglement follows the sentence's grammar, and ran them on real IBM hardware. When I later audited the pipeline, I found the circuits could not answer the question we had asked. This page reports what was actually measured.</p>
       </div>
       <div class="f-visual rise" style="--d:.25s" aria-hidden="true">
         <svg class="teaser" viewBox="0 0 420 250">
@@ -55,11 +55,10 @@
               <g class="t-gtext" text-anchor="middle"><text x="88" y="54">Ry</text><text x="88" y="104">Ry</text><text x="88" y="154">Ry</text><text x="88" y="204">Ry</text></g>
               <g class="t-acc"><path d="M160 50V100M215 100V150M270 150V200"/></g>
               <g class="t-accfill"><circle cx="160" cy="50" r="5"/><circle cx="160" cy="100" r="5"/><circle cx="215" cy="100" r="5"/><circle cx="215" cy="150" r="5"/><circle cx="270" cy="150" r="5"/><circle cx="270" cy="200" r="5"/></g>
-              <g><rect class="t-gate-acc" x="298" y="36" width="40" height="28" rx="6"/><rect class="t-gate-acc" x="298" y="86" width="40" height="28" rx="6"/><rect class="t-gate-acc" x="298" y="136" width="40" height="28" rx="6"/><rect class="t-gate-acc" x="298" y="186" width="40" height="28" rx="6"/></g>
-              <g class="t-gtext" text-anchor="middle"><text x="318" y="54">Ry</text><text x="318" y="104">Ry</text><text x="318" y="154">Ry</text><text x="318" y="204">Ry</text></g>
+              
               <g><rect class="t-gate" x="356" y="36" width="34" height="28" rx="6"/><rect class="t-gate" x="356" y="86" width="34" height="28" rx="6"/><rect class="t-gate" x="356" y="136" width="34" height="28" rx="6"/><rect class="t-gate" x="356" y="186" width="34" height="28" rx="6"/></g>
               <g class="t-line" style="stroke-opacity:.9"><path d="M362 57a11 11 0 0 1 22 0M373 57l7-12M362 107a11 11 0 0 1 22 0M373 107l7-12M362 157a11 11 0 0 1 22 0M373 157l7-12M362 207a11 11 0 0 1 22 0M373 207l7-12"/></g>
-              <text class="t-text" x="215" y="240" text-anchor="middle">CZ entanglement follows the dependency parse</text>
+              <text class="t-text" x="215" y="240" text-anchor="middle">Ry, then CZ along the parse, then measurement</text>
             </svg>
       </div>
     </div>
@@ -67,61 +66,58 @@
   <div class="wrap article-grid">
     <article class="prose">
   <dl class="meta">
-      <dt>Paper</dt><dd><em>Resolving the Linearity Trap in Agentic RAG: A Hybrid Quantum Tensor Network for Syntactic Disambiguation.</em> Rajeshwari M R, Swetha M D, Madhura K, Arun Kumar G Hiremath, <strong>Anirudh R</strong>, Aman Fayazahmed Soudagar. Submitted for journal publication.</dd>
-      <dt>My role</dt><dd>Implemented the quantum circuits, ran the experiments on IBM hardware and analysed the results; devised the parallel circuit mapping described below.</dd>
-      <dt>Setting</dt><dd>Multi-institution study (B.M.S. College of Engineering, IIHMR, MIT Bengaluru, BIET and BNMIT), Jun 2025 – Oct 2026</dd>
-      <dt>Code</dt><dd><a href="https://github.com/itsgeneric/Hybrid-Quantum-Classical-RAG">Hybrid-Quantum-Classical-RAG</a></dd>
+      <dt>Paper</dt><dd><em>Resolving the Linearity Trap in Agentic RAG: A Hybrid Quantum Tensor Network for Syntactic Disambiguation</em> (working title). Rajeshwari M R, Swetha M D, Madhura K, Arun Kumar G Hiremath, <strong>Anirudh R</strong>, Aman Fayazahmed Soudagar. Manuscript in preparation.</dd>
+      <dt>My role</dt><dd>Implemented the quantum circuits, ran the experiments on IBM hardware and analysed the results; later audited the pipeline and rebuilt the public record from the measured results.</dd>
+      <dt>Setting</dt><dd>Multi-institution study (B.M.S. College of Engineering, IIHMR, MIT Bengaluru, BIET and BNMIT), Jun 2025 – Dec 2026</dd>
+      <dt>Code</dt><dd><a href="https://github.com/itsgeneric/Hybrid-Quantum-Classical-RAG">Hybrid-Quantum-Classical-RAG</a> (results, withdrawn items and reproduction scripts)</dd>
     </dl>
 
     <div class="facts">
-      <div class="fact"><b>76.67%</b><span>top-1 accuracy on IBM hardware</span></div>
       <div class="fact"><b>156</b><span>qubits: IBM Heron r2 (<code>ibm_fez</code>)</span></div>
-      <div class="fact"><b>1,200</b><span>synthetic ambiguous queries, 6 ambiguity classes</span></div>
-      <div class="fact"><b>12</b><span>circuits run in parallel on one chip</span></div>
+      <div class="fact"><b>0.961 → 0.987</b><span>mean |⟨Z⟩| with TREX, 150 circuits</span></div>
+      <div class="fact"><b>26.6 s</b><span>per circuit, five batched in one job</span></div>
+      <div class="fact"><b>150/150</b><span>outcomes unchanged when CZ is removed</span></div>
     </div>
 
-    <h2>The problem</h2>
-    <p>Take a query with an attachment ambiguity, where a phrase could modify either of two words. Commutative similarity scoring, as used by dense retrievers, collapses the competing attachments into nearly the same score, so the retriever cannot tell which reading the user meant. The paper calls this the <em>linearity trap</em>.</p>
+    <h2>The question</h2>
+    <p>Retrieval pipelines sometimes hand a language model the wrong reading of an ambiguous sentence: in <em>"We painted the wall with cracks"</em>, "with cracks" can describe the wall or the painting. The study asked whether a DisCoCat-style quantum circuit, built from the sentence's dependency parse and run on IBM hardware, could pick the intended reading more reliably than classical methods.</p>
 
-    <h2>Method</h2>
+    <h2>What we built</h2>
     <ul>
-      <li><strong>Routing.</strong> A part-of-speech-based controller sends only ambiguous queries to the quantum path; everything else stays classical.</li>
-      <li><strong>Circuits.</strong> DisCoCat-style compositional circuits: words are encoded with parameterised <code>Ry</code> rotations, and <code>CZ</code> gates entangle qubits along dependency pairs, so the circuit's structure mirrors the parse.</li>
-      <li><strong>Hardware.</strong> IBM Heron r2, 156 qubits (<code>ibm_fez</code>), through Qiskit Runtime SamplerV2; COBYLA optimiser (up to 50 iterations), 1,824 shots.</li>
-      <li><strong>Error mitigation.</strong> TREX readout mitigation; zero-noise extrapolation (ZNE) to estimate the ideal accuracy.</li>
+      <li><strong>Circuits.</strong> Each word becomes a qubit with a parameterised <code>Ry</code> rotation, and a <code>CZ</code> gate links each pair of words joined in the dependency parse.</li>
+      <li><strong>Hardware.</strong> IBM Heron r2, 156 qubits (<code>ibm_fez</code>), through Qiskit Runtime; earlier runs used ibm_brisbane.</li>
+      <li><strong>Data.</strong> 1,200 generated ambiguous sentences in six classes, each with a question, the intended answer and a distractor.</li>
     </ul>
 
-    <h2>Results</h2>
-    <figure class="chart" data-chart='{"max":100,"unit":"%","decimals":2,"ticks":[0,25,50,75,100],"alt":"Top-1 accuracy on 1,200 ambiguous queries: QRAG on IBM hardware 76.67%, spaCy 49.75%, BGE-Reranker-v2.5 cross-encoder 44.67%, QRAG without CZ entanglement 38.2%.","bars":[{"label":"QRAG (IBM hardware, TREX)","value":76.67,"hl":true},{"label":"spaCy dependency parse","value":49.75},{"label":"BGE-Reranker-v2.5","value":44.67,"tip":"cross-encoder reranker"},{"label":"QRAG without CZ gates","value":38.2,"tip":"ablation: entanglement removed"}]}'>
-      <figcaption><span class="c-title">Top-1 disambiguation accuracy</span><span class="c-sub">1,200 synthetic ambiguous queries in six ambiguity classes</span></figcaption>
+    <h2>What the audit found</h2>
+    <p>In these circuits the <code>CZ</code> gates come directly before a measurement in the Z basis. <code>CZ</code> is diagonal in that basis, so it changes only phases and never a measured probability. An exact simulation over all 1,200 sentences confirms the difference is zero, and removing <code>CZ</code> on the real chip left all 150 outcomes unchanged. The quantum model was also never shown the two candidate readings. The accuracy figures it produced therefore measured how well the optimiser converged, not disambiguation. We withdrew those figures, and the paper is being rewritten.</p>
+
+    <figure class="chart" data-chart='{"max":100,"unit":"%","decimals":1,"ticks":[0,25,50,75,100],"alt":"Classical baselines on 1,200 synthetic ambiguous queries, re-run on the original data: spaCy heuristic given only the question 47.5%, spaCy heuristic given the sentence 29.7%, bge-reranker-v2-m3 20.3%. Chance is 50%.","bars":[{"label":"spaCy heuristic, question only","value":47.5},{"label":"spaCy word-overlap heuristic","value":29.67},{"label":"bge-reranker-v2-m3","value":20.25,"tip":"scores the question against each answer; never sees the sentence"}]}'>
+      <figcaption><span class="c-title">Classical baselines, re-run on the original data</span><span class="c-sub">1,200 synthetic queries, two candidate answers each (chance is 50%)</span></figcaption>
       <details><summary>Data table</summary>
-        <table><thead><tr><th>System</th><th class="num">Top-1 accuracy</th></tr></thead>
-        <tbody><tr><td>QRAG on IBM hardware (with TREX)</td><td class="num">76.67%</td></tr><tr><td>spaCy dependency parse</td><td class="num">49.75%</td></tr><tr><td>BGE-Reranker-v2.5 (cross-encoder)</td><td class="num">44.67%</td></tr><tr><td>QRAG without CZ entanglement (ablation)</td><td class="num">38.20%</td></tr></tbody></table>
+        <table><thead><tr><th>Baseline</th><th class="num">Picked the labelled answer</th></tr></thead>
+        <tbody><tr><td>spaCy word-overlap heuristic, given only the question</td><td class="num">47.5%</td></tr><tr><td>spaCy word-overlap heuristic, given the sentence</td><td class="num">29.7%</td></tr><tr><td>bge-reranker-v2-m3 (never sees the sentence)</td><td class="num">20.3%</td></tr></tbody></table>
       </details>
     </figure>
+    <p>Both baselines fall far below chance on the classes built to mislead them. The heuristic does better without the sentence than with it, because the sentences were written so that their words overlap the wrong answer. So the dataset tests resistance to word overlap more than syntax.</p>
 
-    <p>The ablation is the result I find most telling: with the entangling <code>CZ</code> gates removed, accuracy falls from 76.67% to 38.2%, below both classical baselines.</p>
-
-    <div class="facts">
-      <div class="fact"><b>74.17%</b><span>raw hardware accuracy</span></div>
-      <div class="fact"><b>+2.5 pts</b><span>from TREX readout mitigation</span></div>
-      <div class="fact"><b>78.5%</b><span>ZNE-estimated ideal accuracy</span></div>
-    </div>
-
-    <h2>Making hardware time affordable</h2>
-    <p>Shared quantum hardware time became the bottleneck. The circuits are small (3–6 qubits), so I devised a <strong>disjoint sub-topology mapping</strong> that places up to 12 independent circuits on separate regions of the 156-qubit chip and runs them in parallel. This brought the amortised hardware time to <strong>26.62 s per query</strong>.</p>
-
-    <h2>Limitations</h2>
+    <h2>What was measured on the hardware</h2>
     <ul>
-      <li>The queries are synthetic, built to isolate six ambiguity classes.</li>
-      <li>The circuits model local dependencies only.</li>
-      <li>Circuits this small can also be simulated classically. Where that stops being tractable is open, and it is the question I want to study next.</li>
+      <li><strong>Readout error mitigation.</strong> TREX raised the mean |⟨Z⟩| from 0.961 to 0.987 over 150 circuits, improving 147 of them.</li>
+      <li><strong>Zero-noise extrapolation.</strong> With gates folded to 1×, 3× and 5× noise, mean |⟨Z⟩| fell from 0.959 to 0.941 to 0.925, and extrapolated to 0.967 at zero noise.</li>
+      <li><strong>Batching.</strong> Five small circuits were placed on separate regions of the chip and sent as one job: one 129 s queue wait plus 4 s of QPU time, or 26.6 s per circuit. They ran one after another inside the job, not simultaneously.</li>
     </ul>
+    <p>These measure how strong the signal is, not whether a reading is correct.</p>
 
-    <h2>What's next</h2>
-    <p>Approximate tensor-network contraction can simulate these circuits on classical hardware, but its cost grows with entanglement. <strong>Finding where it becomes intractable for grammar-structured retrieval circuits</strong> would show which parts of structured retrieval are worth running on a quantum processor at all.</p>
+    <h2>What a real test needs</h2>
+    <ul>
+      <li>A rotation layer after the <code>CZ</code> gates. In the same exact simulation, adding one makes <code>CZ</code> change the readout by up to 0.73.</li>
+      <li>A model that sees both candidate readings, trained on some sentences and tested on others.</li>
+      <li>An established ambiguity benchmark, with a real parser and an LLM as baselines.</li>
+    </ul>
+    <p>That is the experiment I want to run next. It is also why I care about the question on the home page: where classical simulation of such circuits stops being tractable.</p>
 
-    <p class="small muted">I learned quantum NLP on my own over about eight months; it is not part of my undergraduate syllabus. The project grew out of the ambiguity failures in <a href="/research/kg-rag.html">my knowledge-graph RAG papers</a>.</p>
+    <p class="small muted">I learned quantum NLP on my own; it is not part of my undergraduate syllabus. The project grew out of the ambiguity failures in <a href="/research/kg-rag.html">my knowledge-graph RAG papers</a>.</p>
     </article>
     <nav class="toc" aria-label="On this page" hidden></nav>
   </div>
@@ -129,7 +125,7 @@
 
 <footer class="site-footer">
   <div class="foot">
-    <span>© 2026 Anirudh Raju · Last updated 9 December 2026</span>
+    <span>© 2026 Anirudh Raju · Last updated 11 December 2026</span>
     <nav aria-label="Footer"><a href="/">Home</a><a href="/#research">Research</a><a href="/#publications">Publications</a><a href="/assets/cv/AnirudhRaju_CV.pdf">CV</a><a href="https://github.com/itsgeneric">GitHub</a></nav>
   </div>
 </footer>

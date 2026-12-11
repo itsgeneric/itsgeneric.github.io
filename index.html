@@ -152,7 +152,7 @@
       <h3 class="sub-h" data-reveal>Questions I want to work on next</h3>
       <ol class="questions">
         <li data-reveal><span class="qn" aria-hidden="true">01</span><strong>Keeping a knowledge graph honest.</strong>How can a graph that a small local model keeps updating be kept from drifting away from its sources? My second paper suggests that an extractor's own errors, such as relations to entities it never declared, carry a signal that could show where a graph is starting to drift and which facts need re-verifying.</li>
-        <li data-reveal style="--d:.08s"><span class="qn" aria-hidden="true">02</span><strong>The classical–quantum boundary in structured retrieval.</strong>In our study, accuracy fell from 76.67% to 38.2% when the entanglement was removed. Approximate tensor-network contraction can simulate these circuits classically, but its cost grows with entanglement; finding where it becomes intractable would show which parts are worth running on quantum hardware.</li>
+        <li data-reveal style="--d:.08s"><span class="qn" aria-hidden="true">02</span><strong>The classical–quantum boundary in structured retrieval.</strong>Auditing our quantum study, I found that its circuits measured right after the entangling gates, so entanglement could not affect the result. A version where it can needs one more rotation layer. Approximate tensor-network contraction can simulate such circuits classically, but its cost grows with entanglement; finding where it becomes intractable would show which parts are worth running on quantum hardware.</li>
       </ol>
     </div>
   </section>
@@ -229,20 +229,19 @@
               <g class="t-gtext" text-anchor="middle"><text x="88" y="54">Ry</text><text x="88" y="104">Ry</text><text x="88" y="154">Ry</text><text x="88" y="204">Ry</text></g>
               <g class="t-acc"><path d="M160 50V100M215 100V150M270 150V200"/></g>
               <g class="t-accfill"><circle cx="160" cy="50" r="5"/><circle cx="160" cy="100" r="5"/><circle cx="215" cy="100" r="5"/><circle cx="215" cy="150" r="5"/><circle cx="270" cy="150" r="5"/><circle cx="270" cy="200" r="5"/></g>
-              <g><rect class="t-gate-acc" x="298" y="36" width="40" height="28" rx="6"/><rect class="t-gate-acc" x="298" y="86" width="40" height="28" rx="6"/><rect class="t-gate-acc" x="298" y="136" width="40" height="28" rx="6"/><rect class="t-gate-acc" x="298" y="186" width="40" height="28" rx="6"/></g>
-              <g class="t-gtext" text-anchor="middle"><text x="318" y="54">Ry</text><text x="318" y="104">Ry</text><text x="318" y="154">Ry</text><text x="318" y="204">Ry</text></g>
+              
               <g><rect class="t-gate" x="356" y="36" width="34" height="28" rx="6"/><rect class="t-gate" x="356" y="86" width="34" height="28" rx="6"/><rect class="t-gate" x="356" y="136" width="34" height="28" rx="6"/><rect class="t-gate" x="356" y="186" width="34" height="28" rx="6"/></g>
               <g class="t-line" style="stroke-opacity:.9"><path d="M362 57a11 11 0 0 1 22 0M373 57l7-12M362 107a11 11 0 0 1 22 0M373 107l7-12M362 157a11 11 0 0 1 22 0M373 157l7-12M362 207a11 11 0 0 1 22 0M373 207l7-12"/></g>
-              <text class="t-text" x="215" y="240" text-anchor="middle">CZ entanglement follows the dependency parse</text>
+              <text class="t-text" x="215" y="240" text-anchor="middle">Ry, then CZ along the parse, then measurement</text>
             </svg>
           </div>
           <div class="f-body">
-            <span class="kicker">Quantum NLP · IBM hardware · submitted</span>
+            <span class="kicker">Quantum NLP · IBM hardware · in preparation</span>
             <h3>Syntactic ambiguity on a 156-qubit quantum processor (QRAG)</h3>
-            <p>Grammar-structured circuits for the attachment ambiguity that similarity-based retrievers collapse, run on IBM's Heron r2. My role: implementation, hardware experiments and analysis, and a parallel mapping of up to 12 circuits on one chip.</p>
+            <p>Grammar-structured circuits for syntactic ambiguity, run on IBM's Heron r2. My role: implementation, hardware experiments and analysis. Then I audited the pipeline, withdrew its accuracy figures and published only what was measured.</p>
             <div class="f-stats">
-              <div><b>76.67%</b>top-1, vs 44.67% for a reranker</div>
-              <div><b>38.2%</b>without entanglement</div>
+              <div><b>0.961 → 0.987</b>signal with TREX mitigation</div>
+              <div><b>150/150</b>unchanged without CZ</div>
               <div><b>1,200</b>queries</div>
             </div>
             <span class="more">Read the project <span class="arrow" aria-hidden="true">→</span></span>
@@ -312,7 +311,7 @@
       <div class="filters" role="group" aria-label="Filter publications" hidden>
         <button class="chip-btn" type="button" data-filter="all" aria-pressed="true">All<span class="n">5</span></button>
         <button class="chip-btn" type="button" data-filter="peer" aria-pressed="false">Peer-reviewed<span class="n">3</span></button>
-        <button class="chip-btn" type="button" data-filter="submitted" aria-pressed="false">Submitted<span class="n">2</span></button>
+        <button class="chip-btn" type="button" data-filter="submitted" aria-pressed="false">In progress<span class="n">2</span></button>
       </div>
 
       <ol class="pubs">
@@ -396,18 +395,18 @@
         </li>
 
         <li class="pub" data-kind="submitted" data-reveal>
-          <div class="venue-badge pending"><b>Journal</b><small>Submitted</small></div>
+          <div class="venue-badge pending"><b>Journal</b><small>In prep.</small></div>
           <div>
             <span class="title">Resolving the Linearity Trap in Agentic RAG: A Hybrid Quantum Tensor Network for Syntactic Disambiguation</span>
             <span class="authors">Rajeshwari M R, Swetha M D, Madhura K, Arun Kumar G Hiremath, <span class="me">Anirudh R</span>, Aman Fayazahmed Soudagar</span>
-            <span class="venue">Submitted for journal publication</span>
-            <p class="note">My role: implemented the quantum circuits, ran the hardware experiments and analysed the results.</p>
+            <span class="venue">Manuscript in preparation (working title), being rewritten after an audit of the results</span>
+            <p class="note">My role: implemented the quantum circuits, ran the hardware experiments, analysed the results and audited the pipeline.</p>
             <div class="btns">
               <button type="button" data-panel="p3-sum">Summary</button>
               <a href="https://github.com/itsgeneric/Hybrid-Quantum-Classical-RAG">Code</a>
               <a href="/research/qrag.html">Project</a>
             </div>
-            <div class="panel" id="p3-sum" hidden><blockquote>Similarity-based retrievers collapse competing syntactic attachments. Ambiguous queries are routed to DisCoCat-style circuits that entangle dependency pairs with CZ gates, run on IBM's 156-qubit Heron r2 processor: 76.67% top-1 accuracy on 1,200 synthetic ambiguous queries, against 44.67% for a cross-encoder reranker and 49.75% for spaCy; removing the entanglement drops accuracy to 38.2%.</blockquote></div>
+            <div class="panel" id="p3-sum" hidden><blockquote>DisCoCat-style circuits that link dependency pairs with CZ gates, run on IBM's 156-qubit Heron r2 processor. An audit showed the CZ gates sat right before a Z-basis measurement, so they could not affect the outcome, and the model never saw the candidate readings; the accuracy figures were withdrawn. What was measured: TREX mitigation raised mean |⟨Z⟩| from 0.961 to 0.987 over 150 circuits, zero-noise extrapolation by gate folding, batching five circuits into one job (26.6 s per circuit), and classical baselines that fall below chance on the classes built to mislead them.</blockquote></div>
           </div>
         </li>
 
