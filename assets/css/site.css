@@ -678,3 +678,30 @@ figure.chart td.num, figure.chart th.num { text-align: right; font-variant-numer
 @media (max-height: 500px) and (orientation: landscape) {
   .hero { padding: 2.5rem 0 2.5rem; }
 }
+
+
+/* ---------- live demos (Dec 2026) ---------- */
+.demos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem; }
+.demo { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface); transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+.demo:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 35%, var(--rule)); }
+.d-shot { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--chip); border-bottom: 1px solid var(--rule); }
+.d-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s var(--ease); }
+.demo:hover .d-shot img { transform: scale(1.04); }
+.d-live { position: absolute; top: .7rem; left: .7rem; display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border-radius: 999px; background: rgba(8,12,20,.78); color: #fff; font-size: .7rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; backdrop-filter: blur(6px); }
+.d-live i { width: .45rem; height: .45rem; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 0 rgba(52,211,153,.6); animation: dlive 2s infinite; }
+@keyframes dlive { 80%, 100% { box-shadow: 0 0 0 .45rem rgba(52,211,153,0); } }
+.d-body { display: flex; flex-direction: column; gap: .45rem; padding: 1.15rem 1.2rem 1.3rem; flex: 1; }
+.d-body h3 { margin: 0; font-size: 1.25rem; }
+.d-body h3 a { color: var(--text); text-decoration: none; }
+.d-body h3 a:hover { color: var(--accent); }
+.d-body p { margin: 0; color: var(--text-2); font-size: .93rem; flex: 1; }
+.d-btns { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .6rem; }
+.btn.small { padding: .45rem .85rem; font-size: .82rem; }
+.d-more { margin: 1.4rem 0 0; font-weight: 600; }
+.d-more a { text-decoration: none; }
+.d-more a:hover .arrow { display: inline-block; transform: translateX(3px); }
+.projects > :first-child { grid-column: auto; }
+@media (max-width: 980px) { .demos { grid-template-columns: repeat(2, minmax(0, 1fr)); } .demos .demo:last-child { grid-column: span 2; } .demos .demo:last-child .d-shot { aspect-ratio: 21 / 9; } }
+@media (max-width: 640px) { .demos { grid-template-columns: 1fr; } .demos .demo:last-child { grid-column: auto; } .demos .demo:last-child .d-shot { aspect-ratio: 16 / 10; } }
+@media (prefers-reduced-motion: reduce) { .d-live i { animation: none; } }
+@media print { .demos, #demos { display: none !important; } }
