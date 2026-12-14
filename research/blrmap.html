@@ -47,7 +47,7 @@
         <h1 class="rise" style="--d:.1s">BLRMap: two-wheeler-aware routing for Bengaluru</h1>
         <p class="lede rise" style="--d:.18s">Commercial navigation apps heavily favour major arterial roads and send every class of vehicle along them. In Bengaluru, where two-wheelers make up a dominant share of traffic, that concentrates congestion. BLRMap routes two-wheelers differently: through collector, residential and secondary roads, with turns priced into the search.</p>
         <div class="actions rise" style="--d:.24s">
-          <a class="btn primary" href="https://github.com/itsgeneric/BLRMap_Prototype/releases/latest">Get the Android app <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="https://github.com/itsgeneric/BLRMap_Prototype/releases">Get the Android test build <span class="arrow" aria-hidden="true">↓</span></a>
           <a class="btn" href="https://github.com/itsgeneric/BLRMap_Prototype">Code <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -71,7 +71,7 @@
       <dt>My role</dt><dd>Conceived the project and lead it; co-supervise three junior students (Akshath G, A Nikhil Kumar, Chiranandan T M) with Dr. Swetha M D and Prof. Vikhyath K B; co-developed the routing engine and the Android app.</dd>
       <dt>Period</dt><dd>Jun 2026 – present, alongside my job at Siemens Healthineers</dd>
       <dt>Status</dt><dd>Being proposed to the Greater Bengaluru Authority (GBA) and the traffic police authorities</dd>
-      <dt>App</dt><dd>Android, first public release <a href="https://github.com/itsgeneric/BLRMap_Prototype/releases/tag/v2.1.0">v2.1.0</a> (December 2026); the APK is on GitHub Releases</dd>
+      <dt>App</dt><dd>Android, pre-release build <a href="https://github.com/itsgeneric/BLRMap_Prototype/releases/tag/v2.1.0">v2.1.0</a> (December 2026), for testing. Its routing server runs only during scheduled testing periods.</dd>
       <dt>Code</dt><dd><a href="https://github.com/itsgeneric/BLRMap_Prototype">BLRMap_Prototype</a></dd>
     </dl>
 
@@ -115,7 +115,7 @@
     <p>Five GPS-recorded journeys by one rider over three days showed consistent routes from day to day (mean cross-day deviation 3.4 m in the morning and 2.9 m in the afternoon); one afternoon path followed a real-time rerouting by the framework.</p>
 
     <h2>The app</h2>
-    <p>The first public release, <a href="https://github.com/itsgeneric/BLRMap_Prototype/releases/tag/v2.1.0">v2.1.0</a> (December 2026), puts the routing engine into an Android navigation app for riders. The APK can be downloaded from <a href="https://github.com/itsgeneric/BLRMap_Prototype/releases/latest">GitHub Releases</a>.</p>
+    <p>The routing engine runs inside an Android navigation app for riders. The first public build, <a href="https://github.com/itsgeneric/BLRMap_Prototype/releases/tag/v2.1.0">v2.1.0</a> (December 2026), is a pre-release for testing: the APK is on <a href="https://github.com/itsgeneric/BLRMap_Prototype/releases">GitHub Releases</a>, and its routing server is switched on only during scheduled testing periods, so routes work only then.</p>
     <ul>
       <li><strong>Three route modes.</strong> Shortest; Dynamic, the two-wheeler mode, which avoids congested main roads where it can, prefers inner streets and steers around live traffic jams and reported hazards; and Fastest, which compares the two side by side with live travel times.</li>
       <li><strong>Turn-by-turn navigation.</strong> A next-turn banner with spoken instructions, live speed, arrival time and remaining distance, and automatic rerouting from the rider's position after a missed turn.</li>
